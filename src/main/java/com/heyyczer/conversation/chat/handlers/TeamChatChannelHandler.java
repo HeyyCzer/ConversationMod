@@ -29,10 +29,17 @@ public class TeamChatChannelHandler implements ChatChannelHandler {
 
         for (var player : players) {
             player.sendSystemMessage(
-                    Component.literal("[Team] ")
-                            .append(sender.getDisplayName())
-                            .append(Component.literal(": "))
-                            .append(message)
+                    Component
+                            .literal("[T] ")
+                            .withColor(ChatFormatting.AQUA.getColor())
+                            .append(sender.getDisplayName().copy().withColor(
+                                    ChatFormatting.WHITE.getColor()
+                            ))
+                            .append(
+                                    Component.literal(": ")
+                                            .withColor(ChatFormatting.AQUA.getColor())
+                            )
+                            .append(message.copy().withColor(ChatFormatting.AQUA.getColor()))
             );
         }
     }
