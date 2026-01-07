@@ -17,16 +17,13 @@ public class LocalChatCommand implements CommandHandler {
 
     @Override
     public void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        var commandLogic = buildCommand();
-
-        dispatcher.register(Commands.literal("l").redirect(commandLogic.build()));
-        dispatcher.register(Commands.literal("local").redirect(commandLogic.build()));
-        dispatcher.register(Commands.literal("lchat").redirect(commandLogic.build()));
+        dispatcher.register(buildCommand("l"));
+        dispatcher.register(buildCommand("local"));
+        dispatcher.register(buildCommand("lchat"));
     }
 
-    @Override
-    public LiteralArgumentBuilder<CommandSourceStack> buildCommand() {
-        return Commands.literal("l")
+    public LiteralArgumentBuilder<CommandSourceStack> buildCommand(String name) {
+        return Commands.literal(name)
                 // Com mensagem: envia para o canal
                 .then(Commands.argument("message", MessageArgument.message())
                         .executes(this::executeSendMessage)

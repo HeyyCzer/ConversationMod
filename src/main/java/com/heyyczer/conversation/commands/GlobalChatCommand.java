@@ -17,16 +17,13 @@ public class GlobalChatCommand implements CommandHandler {
 
     @Override
     public void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        var commandLogic = buildCommand();
-
-        dispatcher.register(Commands.literal("g").redirect(commandLogic.build()));
-        dispatcher.register(Commands.literal("global").redirect(commandLogic.build()));
-        dispatcher.register(Commands.literal("gchat").redirect(commandLogic.build()));
+        dispatcher.register(buildCommand("g"));
+        dispatcher.register(buildCommand("global"));
+        dispatcher.register(buildCommand("gchat"));
     }
 
-    @Override
-    public LiteralArgumentBuilder<CommandSourceStack> buildCommand() {
-        return Commands.literal("g")
+    public LiteralArgumentBuilder<CommandSourceStack> buildCommand(String name) {
+        return Commands.literal(name)
                 // Com mensagem: envia para o canal
                 .then(Commands.argument("message", MessageArgument.message())
                         .executes(this::executeSendMessage)

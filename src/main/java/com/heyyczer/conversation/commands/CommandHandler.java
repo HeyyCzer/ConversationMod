@@ -6,8 +6,15 @@ import net.minecraft.commands.CommandSourceStack;
 
 public interface CommandHandler {
 
+    default void removeVanillaCommand(CommandDispatcher<CommandSourceStack> dispatcher, String name) {
+        var commands = dispatcher.getRoot().getChildren();
+        commands.removeIf(node -> node.getName().equals(name));
+    }
+
     void register(CommandDispatcher<CommandSourceStack> dispatcher);
 
-    LiteralArgumentBuilder<CommandSourceStack> buildCommand();
+    default LiteralArgumentBuilder<CommandSourceStack> buildCommand(String name) {
+        return LiteralArgumentBuilder.literal(name);
+    }
 
 }

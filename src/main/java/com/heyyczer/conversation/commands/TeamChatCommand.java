@@ -17,16 +17,13 @@ public class TeamChatCommand implements CommandHandler {
 
     @Override
     public void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        var commandLogic = buildCommand();
-
-        dispatcher.register(Commands.literal("t").redirect(commandLogic.build()));
-        dispatcher.register(Commands.literal("team").redirect(commandLogic.build()));
-        dispatcher.register(Commands.literal("tchat").redirect(commandLogic.build()));
+        dispatcher.register(buildCommand("t"));
+        dispatcher.register(buildCommand("team"));
+        dispatcher.register(buildCommand("tchat"));
     }
 
-    @Override
-    public LiteralArgumentBuilder<CommandSourceStack> buildCommand() {
-        return Commands.literal("t")
+    public LiteralArgumentBuilder<CommandSourceStack> buildCommand(String name) {
+        return Commands.literal(name)
                 // Com mensagem: envia para o canal
                 .then(Commands.argument("message", MessageArgument.message())
                         .executes(this::executeSendMessage)
