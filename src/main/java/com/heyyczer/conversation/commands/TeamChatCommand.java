@@ -42,10 +42,13 @@ public class TeamChatCommand implements CommandHandler {
 
     private int executeSwitchChannel(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         var source = context.getSource();
-        var message = MessageArgument.getMessage(context, "message");
-        var player = source.getPlayerOrException();
-        ChatChannel.TEAM.getHandler().handleMessage(player, message);
-
+        var sender = source.getPlayerOrException();
+        ChatChannelManager.setChannelForPlayer(sender.getUUID(), ChatChannel.TEAM);
+        sender.sendSystemMessage(
+                Component.literal(
+                        "You have switched to Team Chat channel as your default chat channel."
+                ).withColor(ChatFormatting.YELLOW.getColor())
+        );
         return Command.SINGLE_SUCCESS;
     }
 
