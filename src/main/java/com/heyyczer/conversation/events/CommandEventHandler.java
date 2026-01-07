@@ -1,11 +1,9 @@
 package com.heyyczer.conversation.events;
 
-import com.heyyczer.conversation.chat.handlers.GlobalChatChannelHandler;
 import com.heyyczer.conversation.commands.GlobalChatCommand;
 import com.heyyczer.conversation.commands.LocalChatCommand;
 import com.heyyczer.conversation.commands.TeamChatCommand;
 import com.heyyczer.conversation.commands.TellCommand;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
