@@ -1,6 +1,7 @@
 package com.heyyczer.conversation.chat.handlers;
 
 import com.heyyczer.conversation.chat.ChatChannelHandler;
+import com.heyyczer.conversation.integration.DiscordChatModIntegration;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,6 +25,11 @@ public class GlobalChatChannelHandler implements ChatChannelHandler {
                             )
                             .append(message.copy().withColor(ChatFormatting.GRAY.getColor()))
             );
+        }
+        
+        // Forward to Discord if Discord Chat Mod is present
+        if (DiscordChatModIntegration.isPresent()) {
+            DiscordChatModIntegration.sendToDiscord(sender, message);
         }
     }
 

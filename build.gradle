@@ -24,6 +24,14 @@ repositories {
             includeGroup("dev.architectury")
         }
     }
+
+    // CurseForge Maven for Discord Chat Mod integration
+    maven {
+        url = "https://www.cursemaven.com"
+        content {
+            includeGroup("curse.maven")
+        }
+    }
 }
 
 base {
@@ -138,6 +146,9 @@ dependencies {
     testAnnotationProcessor("org.projectlombok:lombok:1.18.42")
 
     implementation "dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}"
+
+    // Optional integration with Discord Chat Mod
+    compileOnly "curse.maven:discord-chat-connect-879306:latest"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
